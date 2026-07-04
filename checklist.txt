@@ -1,0 +1,4 @@
+Walk around dungeon - done
+
+Combat -> generate enemies and player can actually do stuff
+- Player needs to have gear and character creation needs to be finished

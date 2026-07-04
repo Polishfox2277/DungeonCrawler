@@ -4,9 +4,14 @@ import java.util.Random;
 public class Dungeon {
     private ArrayList<Room> roomsInDungeon;
     private String dungeonName;
+    private Room[][] currentMap;
     public Dungeon(ArrayList<Room> roomsInDungeon, String dungeonName) {
         this.roomsInDungeon = roomsInDungeon;
         this.dungeonName = dungeonName;
+    }
+
+    Room[][] getCurrentMap(){
+        return this.currentMap;
     }
 
     void generateRooms(int amountOfRooms){
@@ -91,6 +96,7 @@ public class Dungeon {
                 break;
             }
         }
+        this.currentMap = dungeonMap;
         return dungeonMap;
 
     }
@@ -125,4 +131,48 @@ public class Dungeon {
 
             }
     }
+
+    public Room playerCoordinatesTranslator(Player player, Room[][] dungeonMap){
+        int[] playerCords = player.getPlayerCoordinates();
+        Room roomPlayerIsIn = dungeonMap[playerCords[0]][playerCords[1]];
+        return roomPlayerIsIn;
+    }
+    public Room getRoomAtCoordinates(int[] coords){
+        Room room = this.currentMap[coords[0]][coords[1]];
+        return room;
+    }
+    public Room[][] generatePlayerVision(Room[][] dungeonMap){
+        Room[][] playerDungeonMap = dungeonMap;
+
+            for (int i = 0 ; i < playerDungeonMap.length ; i++){
+                for (int j = 0 ; j < playerDungeonMap[i].length ; j++){
+
+                    if(playerDungeonMap[i][j].getRoomType().equals("Normal") ){
+                        playerDungeonMap[i][j].setRoomDisplay("[?]");
+                    }
+                    else if (playerDungeonMap[i][j].getRoomType().equals("Store")){
+                        playerDungeonMap[i][j].setRoomDisplay("[?]");
+                    }
+                    else if (playerDungeonMap[i][j].getRoomType().equals("Wall")){
+                        playerDungeonMap[i][j].setRoomDisplay("   ");
+                    }
+                    else if (playerDungeonMap[i][j].getRoomType().equals("Boss")){
+                        playerDungeonMap[i][j].setRoomDisplay("[?]");
+                    }
+                    else if (playerDungeonMap[i][j].getRoomType().equals("Tresure")){
+                        playerDungeonMap[i][j].setRoomDisplay("[?]");
+                    }
+                    else if (playerDungeonMap[i][j].getRoomType().equals("Unknown")){ // Doimplenetuać nieznany stan potem typu isVisited
+                        playerDungeonMap[i][j].setRoomDisplay("[?]");
+                    }
+                    else if (playerDungeonMap[i][j].getRoomType().equals("Entrence")){ // Doimplenetuać nieznany stan potem typu isVisited
+                        playerDungeonMap[i][j].setRoomDisplay("[?]");
+                    }
+            
+                }
+
+            }
+            return playerDungeonMap;    
+    }
+
 }

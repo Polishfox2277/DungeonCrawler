@@ -6,14 +6,60 @@ class Room {
 
     private String roomType;
     private String roomName;
+    private String roomDisplay;
     private String roomDescription;
+    private boolean isVisited = false;
     private ArrayList<Item> roomLoot = new ArrayList<>();
     private ArrayList<Room> connectedRooms = new ArrayList<>();
+    private ArrayList<Character> entitiesInRoom = new ArrayList<>();
     
+    private ArrayList<Item> storeRoomOffer = new ArrayList<>();
+
+    public void setUpStore(){
+
+        // we need to create a trader NPC
+        // we need to set up contents of the store
+        Random random = new Random();
+        int storeInt = random.nextInt(101);
+        if (storeInt >= 75){
+            //rare
+            for (int i = 0 ; i < 5 ; i++){
+                this.storeRoomOffer.add(Character.rareStore.get(random.nextInt(Character.rareStore.size())));
+            }
+        }
+        else if (storeInt >= 40){
+            // uncommon
+            for (int i = 0 ; i < 5 ; i++){
+                this.storeRoomOffer.add(Character.rareStore.get(random.nextInt(Character.rareStore.size())));
+            }
+        }   
+        else{
+            // common\
+            for (int i = 0 ; i < 5 ; i++){
+                this.storeRoomOffer.add(Character.rareStore.get(random.nextInt(Character.rareStore.size())));
+            }
+        }
+
+    }
+
+    public void populateRoom(){
+        Character enemyToAdd = new Character();
+        enemyToAdd.generateEnemy("SKELETON");
+        this.entitiesInRoom.add(enemyToAdd);
+    }
+
     public Room() {
     }
     
-
+    public boolean checkVisitedStatus(){
+        return this.isVisited;
+    }
+    public void setRoomVisted(){
+        this.isVisited = true;
+    }
+    public void setRoomNotVvisited(){
+        this.isVisited = false;
+    }
     public void generateRoom(){
         Random random = new Random();
 
@@ -32,6 +78,7 @@ class Room {
         }
         else{
             this.roomType = "Normal";
+            this.populateRoom();
         }
 
         //this.roomType = random.nextInt(100) < 80 ? "Normal" : "Shop";
@@ -39,7 +86,16 @@ class Room {
         // Room loot brakuje
     }
 
-    
+    public ArrayList<Character> getEntitiesInRoom(){
+        return this.entitiesInRoom;
+    }
+
+    String getRoomDisplay(){
+        return this.roomDisplay;
+    }
+    void setRoomDisplay(String newDisplay){
+        this.roomDisplay = newDisplay;
+    }
     String getRoomName(){
         return this.roomName;
     }
@@ -49,6 +105,7 @@ class Room {
     String getRoomDescription(){
         return this.roomDescription;
     }
+
     int getRoomID(){
         return this.roomID;
     }

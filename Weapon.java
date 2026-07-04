@@ -3,8 +3,8 @@ public class Weapon extends Item{
     private float damage;
     private String type; //Physical, Ranged, Magic
 
-    public Weapon(String name, float value, String type, float damage){
-        super(name,value);
+    public Weapon(String name, float value, int weight,String type, float damage){
+        super(name,value,weight);
         this.type = type;
         this.damage = damage;
 

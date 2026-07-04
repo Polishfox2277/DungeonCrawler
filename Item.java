@@ -1,10 +1,11 @@
 class Item {
 
   private String name;
-  private float value;
+  private double value;
+  private int weight;
   
 
-  public Item(String name, float value) {
+  public Item(String name, double value, int weight) {
     this.name = name;
     this.value = value;
   }
@@ -13,7 +14,7 @@ class Item {
     return this.name;
   }
 
-  public float getValue() {
+  public double getValue() {
     return this.value;
   }
 
@@ -23,6 +24,14 @@ class Item {
 
   public void setValue(float newValue) {
     this.value = newValue;
+  }
+
+  public void setWeight(int newWeight){
+    this.weight = newWeight;
+  }
+
+  public int getWeight(){
+    return this.weight;
   }
 
   

@@ -8,100 +8,57 @@ public class Main {
     // Generowanie encounterów. Generowanie lokacji? rekurencją???? Generowanie przeciwników. Generowanie przedmiotów. Cheat console???
 
     // Deklaracje zmiennych
-
-    Weapon sword = new Weapon("Iron Sword", 50f, "Physical", 10f);
-
-    Item gold = new Item("Gold", 100f);
-    Item potion = new Item("Potion", 25f);
-
-    ArrayList<Item> shitLootTable = new ArrayList<>();
-    ArrayList<Item> playerInventory = new ArrayList<>();
-    playerInventory.add(gold);
-    playerInventory.add(gold);
-    playerInventory.add(gold);
-    playerInventory.add(potion);
-
-    shitLootTable.add(gold);
-    shitLootTable.add(potion);
-    shitLootTable.add(sword); // Weapon też można dodać, bo Weapon extends Item
-
-    Enemy goblin = new Enemy("Goblin", 30f, 2, sword, shitLootTable);
-
-    Player player = new Player("Player",100f,1,"Knight",playerInventory, sword);
-    Combat combat = new Combat(1);
-    System.out.println(goblin.getName());
-    System.out.println(goblin.getWeapon().getName());
-    System.out.println(goblin.getWeapon().getDamage());
-
-    startGame(playerInventory,sword);
+    createGame();
   }
 
   public static void clearConsole() {
     System.out.print("\033[H\033[2J");
     System.out.flush();
-}
+  }
 
-  // Faktyczna gra
-  public static void startGame(ArrayList<Item> playerInventory, Weapon sword){
-    Player player = new Player("Player",100f,1,"Knight",playerInventory, sword);
-    
+  // Create game function creates the game and will handle the entire logic loop of it calling funciton to excute parts of the game
+  public static void createGame(){
+    // prerequired declarations for game to work;
+    Scanner scanner = new Scanner(System.in);
+    Character player = new Character();
     boolean running = true;
+    boolean firstBoot = true;
+    ArrayList<Room> roomsInDungeon = new ArrayList<>();
+    Dungeon dungeon = new Dungeon(roomsInDungeon, "DungeonTest");
+    System.out.println("Generating Dungeon . . .");
+    System.out.println("Entering.. ");
+    Room[][] dungeonMap = dungeon.generateGrid(10,10);
+    player.setCurrentDungeon(dungeon);
+    // game loop
     while(running){
-      
-      System.out.println("1. Debug | 2. Game");
+      // Prompting the user to pick game or debug (Debug is for testing sutff like dungeon gen etc.)
+      System.out.println("Pick game mode 1. Play the Game | 2. Debug mode (ONLY FOR TESTING");
+      String playerChoice = scanner.nextLine();
+      switch (playerChoice) {
+          case "1":
+            if (firstBoot){
+              player.createCharacter();
+              firstBoot=false;
+              player.generatePlayerVison(dungeon);
+              player.updatePlayerMap(dungeon);
+              
 
-      Scanner scanner = new Scanner(System.in);
-      int action = scanner.nextInt();
-      clearConsole();
-      ArrayList<Room> roomsInDungeon = new ArrayList<>();
-      switch (action){
-
-        case 1:
-          Dungeon dungeon = new Dungeon(roomsInDungeon, "DungeonTest");
-          Room[][] dungeonMap = dungeon.generateGrid(10,10);
-          //dungeon.displayAllRooms();
-          System.out.println("Generating dungeron . . .");
-          dungeon.displayGeneratedGrid(dungeonMap);
-          
-          
-          break;
-        case 2:
-          break;
-        default:
-          System.out.println("Wrong input!");
-          break;
-      }
-      
-      System.out.println("User Interface here are the following information and choices you can take: \nHP:"+player.getHP()+" Name: "+player.getClass()+" Class: "+player.getClass());
-      System.out.println();
-      System.out.println("Your current actions are: 1. Open your inventory 2. Look for a fight");
-
-      action = scanner.nextInt();
-      clearConsole();
-      switch (action){
-
-        case 1:
-          // Console.Clear ale w java
-          System.out.println("Printing your inventory...");
-          for (int i = 0 ; i < playerInventory.size() ; i++){
-            // if (playerInventory.get(i).getClass() == Weapon){   // doiplementować check by wypisywało tefy też informacje o takich oprzedmiotach
-
-            // }
-            System.out.println("Name: "+playerInventory.get(i).getName() + " Value: "+playerInventory.get(i).getValue());
+            }
+          while (true){
+          clearConsole();
+          player.displayInterface();
+          System.out.println();
+          dungeon.displayGeneratedGrid(dungeonMap); // No Fog of war print
+          player.displayPlayerMap(dungeonMap, dungeon);
+          player.promptPlayer();
+          }  
+          case "2":
             break;
-          }
-        case 2:
-          System.out.println("Generating enemy..");
-          Enemy genGoblin = new Enemy();
-          genGoblin.generateEnemy();
-          System.out.println("Data about the enemy: "+genGoblin.getName()+" "+genGoblin.getHP()+" "+genGoblin.getClass());
-          break;
-        default:
-          System.out.println("This input doesn't exist!");
-          break;
+          default:
+              System.out.println("Something went wrong!");
       }
-
     }
+
   }
 
 }
